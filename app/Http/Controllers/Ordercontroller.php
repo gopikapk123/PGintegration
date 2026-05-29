@@ -4,8 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
-
+use Illuminate\Support\Facades\Http;  
 use App\Models\Order;
 
 class Ordercontroller extends Controller
@@ -41,6 +40,7 @@ class Ordercontroller extends Controller
                  else 
                     {
                         $order->update([
+                            
                             "status"=>"failed",
 
                         ]);
@@ -61,10 +61,10 @@ class Ordercontroller extends Controller
 
 
   public function index()
-{
+{      
 
        // 1. Get all orders from database, newest first
-    $orders = \App\Models\Order::orderBy('created_at', 'desc')->get();
+    $orders = Order::orderBy('created_at', 'desc')->get();
 
     // 2. Return view with orders data
     return view('index', compact('orders'));
